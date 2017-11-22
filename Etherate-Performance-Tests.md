@@ -1,0 +1,18 @@
+Etherate Version: 1.15 2017-10  
+CentOS 7.4.1708  
+Kernel: 3.10.0-693.5.2.el7.x86_64  
+NIC: HPE Ethernet 10Gb 2-port 562SFP+ Adapter (`lspci -nn`: Intel Corporation Ethernet Controller X710 for 10GbE SFP+ [8086:1572])  
+NIC ROM: 1.1375  
+NIC Firmware: 4.61  
+NIC Driver: 1.6.27-k  
+
+```
+$ gcc -o etherate etherate.c -Wall -Werror -ftrapv -pedantic -lrt -lm -std=gnu11 -O3
+$ sudo taskset -c 3 ./etherate -g -G -i ens2f0 -t 30
+...
+Test frames transmitted: 21459261
+Maximum speed during test: 8711.90Mbps, 719278Fps
+Average speed during test: 8663.82Mbps, 719278Fps
+Data transmitted during test: 30984MBs
+```
+
