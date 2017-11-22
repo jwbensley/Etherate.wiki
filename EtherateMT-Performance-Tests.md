@@ -1,7 +1,8 @@
 ## Scenario 2
 EtherateMT Version: 0.3.beta 2017-07  
-CentOS 7.4.1708  
+OS: CentOS 7.4.1708  
 Kernel: 3.10.0-693.5.2.el7.x86_64  
+CPU: XeoN E5-2620 v4 @ 2.10GHz  
 NIC: HPE Ethernet 10Gb 2-port 562SFP+ Adapter (`lspci -nn`: Intel Corporation Ethernet Controller X710 for 10GbE SFP+ [8086:1572])  
 NIC ROM: 1.1752  
 NIC Firmware: 5.60  
