@@ -1,4 +1,4 @@
-### Test 1
+## Scenario 1
 Etherate Version: 1.15 2017-10  
 CentOS 7.4.1708  
 Kernel: 3.10.0-693.5.2.el7.x86_64  
@@ -7,6 +7,7 @@ NIC ROM: 1.1375
 NIC Firmware: 4.61  
 NIC Driver: 1.6.27-k  
 
+### Scenario 1 - 1514 byte Frames
 ```
 $ gcc -o etherate etherate.c -Wall -Werror -ftrapv -pedantic -lrt -lm -std=gnu11 -O3
 $ sudo taskset -c 3 ./etherate -g -G -i ens2f0 -t 30 -f 1500
@@ -20,7 +21,7 @@ Average speed during test: 8663.82Mbps, 719278Fps
 Data transmitted during test: 30984MBs
 ```
 
-### Test 2
+## Scenario 2
 Etherate Version: 1.15 2017-10  
 CentOS 7.4.1708  
 Kernel: 3.10.0-693.5.2.el7.x86_64  
@@ -29,6 +30,7 @@ NIC ROM: 1.1752
 NIC Firmware: 5.60  
 NIC Driver: 2.3.6  
 
+### Scenario 2 - 1514 Byte Frames
 ```
 $ gcc -o etherate etherate.c -Wall -Werror -ftrapv -pedantic -lrt -lm -std=gnu11 -O3
 $ sudo taskset -c 3 ./etherate -g -G -i ens2f0 -t 30 -f 1500
@@ -42,6 +44,7 @@ Average speed during test: 8436.11Mbps, 711400Fps
 Data transmitted during test: 30169MBs
 ```
 
+### Scenario 2 - 64 Byte Frames
 ```
 $ gcc -o etherate etherate.c -Wall -Werror -ftrapv -pedantic -lrt -lm -std=gnu11 -O3
 $ sudo taskset -c 3 ./etherate -g -G -i ens2f0 -t 30 -f 50
