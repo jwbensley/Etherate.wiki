@@ -20,6 +20,15 @@ Trying to offload Rx timestamps to hardware... (success)
 ...
 Maximum speed during test: 9.85Gbps, 812936Fps (*Excel)
 Average speed during test: 9.84Gbps, 812512Fps (*Excel)
+
+$ for CPUFREQ in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do sudo bash -c "echo -n performance > $CPUFREQ"; done
+$ sudo taskset -c 2 ./pcm-pcie.x 1 (*seperate test)
+...
+Detected Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz "Intel(r) microarchitecture codename Broadwell-EP/EX"
+...
+	Skt	PCIeRdCur	RFO	CRd	DRd	ItoM	PRd	WiL
+AVG:	0	21M		221K	2648K	23M	5	497	56K (*excel)
+MAX:	0	21M		244K	3237K	24M	36	3780	57K (*excel)
 ```
 
 ### Scenario 2 - 64 Byte Frames
@@ -36,4 +45,12 @@ Trying to offload Rx timestamps to hardware... (success)
 Maximum speed during test: 0.77Gbps, 1507328Fps (*Excel)
 Average speed during test: 0.77Gbps, 1503772Fps (*Excel)
 
+$ for CPUFREQ in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do sudo bash -c "echo -n performance > $CPUFREQ"; done
+$ sudo taskset -c 2 ./pcm-pcie.x 1 (*seperate test)
+...
+Detected Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz "Intel(r) microarchitecture codename Broadwell-EP/EX"
+...
+	Skt	PCIeRdCur	RFO	CRd	DRd	ItoM	PRd	WiL
+AVG:	0	5686K		391K	789K	25M	2	445	1525K
+MAX:	0	5705K		414K	2138K	26M	24	3372	1529K
 ```
